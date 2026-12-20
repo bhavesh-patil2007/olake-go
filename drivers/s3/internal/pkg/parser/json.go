@@ -94,7 +94,7 @@ func (p *JSONParser) StreamRecords(ctx context.Context, reader io.Reader, callba
 			if err := decoder.Decode(&record); err == io.EOF {
 				break
 			} else if err != nil {
-				return fmt.Errorf("failed to decode JSONL record %d: %w", recordCount, err)
+				return fmt.Errorf("failed to decode JSONL record %d: %w", recordCount+1, err)
 			}
 
 			if err := callback(ctx, record); err != nil {
@@ -128,7 +128,7 @@ func (p *JSONParser) StreamRecords(ctx context.Context, reader io.Reader, callba
 
 			var record map[string]interface{}
 			if err := decoder.Decode(&record); err != nil {
-				return fmt.Errorf("failed to decode JSON array record %d: %w", recordCount, err)
+				return fmt.Errorf("failed to decode JSON array record %d: %w", recordCount+1, err)
 			}
 
 			if err := callback(ctx, record); err != nil {
